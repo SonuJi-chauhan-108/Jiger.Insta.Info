@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SonuJi.Jiger | Rare Vibes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #0a0a0a;
+            --secondary-bg: #151515;
+            --accent-color: #00ff88;
+            --accent-glow: #00ff8844;
+            --text-primary: #ffffff;
+            --text-secondary: #888888;
+            --card-bg: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Archivo', sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated background */
+        .bg-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.15;
+        }
+
+        .bg-effect::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-color) 0%, transparent 70%);
+            top: -300px;
+            right: -200px;
+            animation: float 20s infinite ease-in-out;
+            filter: blur(100px);
+        }
+
+        .bg-effect::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #ff00ff 0%, transparent 70%);
+            bottom: -100px;
+            left: -100px;
+            animation: float 15s infinite ease-in-out reverse;
+            filter: blur(100px);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, 50px) scale(1.1); }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            padding: 40px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 10, 0.8);
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 32px;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+            text-shadow: 0 0 20px var(--accent-glow);
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px var(--accent-glow); }
+            50% { text-shadow: 0 0 30px var(--accent-glow), 0 0 40px var(--accent-glow); }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(60px, 12vw, 140px);
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            line-height: 0.9;
+            background: linear-gradient(135deg, var(--accent-color), #ffffff, var(--accent-color));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 5s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(18px, 3vw, 28px);
+            color: var(--text-secondary);
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .hero-bio {
+            max-width: 800px;
+            margin: 50px auto;
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .bio-line {
+            margin: 15px 0;
+            padding: 15px 30px;
+            background: var(--card-bg);
+            border-left: 3px solid var(--accent-color);
+            transition: all 0.3s ease;
+            display: inline-block;
+            width: auto;
+        }
+
+        .bio-line:hover {
+            transform: translateX(10px);
+            background: var(--secondary-bg);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 0;
+            background: var(--secondary-bg);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 40px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .stat-card:hover::before {
+            left: 100%;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 40px var(--accent-glow);
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 72px;
+            color: var(--accent-color);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(40px, 8vw, 80px);
+            letter-spacing: 3px;
+            margin-bottom: 60px;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--accent-color);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .traits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .trait-card {
+            padding: 40px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trait-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--accent-color);
+            transition: height 0.4s ease;
+        }
+
+        .trait-card:hover::before {
+            height: 100%;
+        }
+
+        .trait-card:hover {
+            transform: translateX(10px);
+            background: var(--secondary-bg);
+        }
+
+        .trait-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .trait-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        .trait-description {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Connect Section */
+        .connect-section {
+            padding: 120px 0;
+            background: var(--secondary-bg);
+            text-align: center;
+        }
+
+        .connect-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .connect-btn {
+            padding: 20px 50px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 24px;
+            letter-spacing: 2px;
+            background: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .connect-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-color);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .connect-btn:hover::before {
+            left: 0;
+        }
+
+        .connect-btn:hover {
+            color: var(--primary-bg);
+            box-shadow: 0 0 30px var(--accent-glow);
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .footer-highlight {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        /* Exclusive Badge */
+        .exclusive-badge {
+            display: inline-block;
+            padding: 10px 30px;
+            background: var(--card-bg);
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 18px;
+            letter-spacing: 2px;
+            margin-top: 30px;
+            animation: fadeInUp 1s ease-out 0.6s backwards, pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 20px var(--accent-glow); }
+            50% { box-shadow: 0 0 40px var(--accent-glow), 0 0 60px var(--accent-glow); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .hero {
+                min-height: 80vh;
+                padding: 60px 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .traits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .connect-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .connect-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .bio-line {
+                display: block;
+                width: 100%;
+            }
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-effect"></div>
+
+    <header>
+        <div class="container">
+            <div class="logo">SONUJI.JIGER</div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">SONU JI | JIGER</h1>
+                    <p class="hero-subtitle">@mr_sonuji.jiger</p>
+                    
+                    <div class="hero-bio">
+                        <div class="bio-line">⚡ Sonu Ji | Jiger 🌍</div>
+                        <div class="bio-line">😎 Style in Personality | Silence in Actions 😶</div>
+                        <div class="bio-line">🧠 Sharp Mind | Soft Heart ❤️ | Strong Game 🎯</div>
+                        <div class="bio-line">🔥 Rare Vibes ✨</div>
+                    </div>
+                    
+                    <div class="exclusive-badge">NOT FOR EVERYONE</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card reveal">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                    <div class="stat-card reveal">
+                        <div class="stat-number">84</div>
+                        <div class="stat-label">Followers</div>
+                    </div>
+                    <div class="stat-card reveal">
+                        <div class="stat-number">96</div>
+                        <div class="stat-label">Following</div>
+                    </div>
+                    <div class="stat-card reveal">
+                        <div class="stat-number">1.4K</div>
+                        <div class="stat-label">Views (30 Days)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section">
+            <div class="container">
+                <h2 class="section-title">THE ESSENCE</h2>
+                
+                <div class="traits-grid">
+                    <div class="trait-card reveal">
+                        <div class="trait-icon">😎</div>
+                        <h3 class="trait-title">Style in Personality</h3>
+                        <p class="trait-description">Authentic expression through actions, not words. Every move is calculated, every presence is felt.</p>
+                    </div>
+                    
+                    <div class="trait-card reveal">
+                        <div class="trait-icon">😶</div>
+                        <h3 class="trait-title">Silence in Actions</h3>
+                        <p class="trait-description">Let the work speak. Results echo louder than promises. Power moves in silence.</p>
+                    </div>
+                    
+                    <div class="trait-card reveal">
+                        <div class="trait-icon">🧠</div>
+                        <h3 class="trait-title">Sharp Mind</h3>
+                        <p class="trait-description">Strategic thinking meets creative vision. Intelligence applied with precision and purpose.</p>
+                    </div>
+                    
+                    <div class="trait-card reveal">
+                        <div class="trait-icon">❤️</div>
+                        <h3 class="trait-title">Soft Heart</h3>
+                        <p class="trait-description">Strength wrapped in compassion. Real power is knowing when to be gentle, when to be fierce.</p>
+                    </div>
+                    
+                    <div class="trait-card reveal">
+                        <div class="trait-icon">🎯</div>
+                        <h3 class="trait-title">Strong Game</h3>
+                        <p class="trait-description">Focused. Determined. Unstoppable. Every goal is a target, every target is hit.</p>
+                    </div>
+                    
+                    <div class="trait-card reveal">
+                        <div class="trait-icon">🔥</div>
+                        <h3 class="trait-title">Rare Vibes</h3>
+                        <p class="trait-description">One of a kind. Can't be copied, can't be replicated. This energy is exclusive.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Connect Section -->
+        <section class="connect-section">
+            <div class="container">
+                <h2 class="section-title">CONNECT</h2>
+                
+                <div class="connect-buttons">
+                    <a href="https://www.instagram.com/mr_sonuji.jiger" target="_blank" class="connect-btn">
+                        Instagram
+                    </a>
+                    <a href="https://t.me/realtalk_circle" target="_blank" class="connect-btn">
+                        Telegram
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p class="footer-text">
+                © 2026 <span class="footer-highlight">SonuJi.Jiger</span> | Artist | Category
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll reveal animation
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+
+        window.addEventListener('scroll', reveal);
+        
+        // Initial check
+        reveal();
+
+        // Smooth scroll for links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
